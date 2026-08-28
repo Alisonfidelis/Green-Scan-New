@@ -1,0 +1,21 @@
+  steps:
+# 1. Baixa o código do seu repositório para a máquina virtual do GitHub
+  - name: Baixar código do repositório
+  uses: actions/checkout@v4
+
+# 2. Instala e configura o Java (JDK 17 é o padrão mais usado hoje)  
+  - name: Configurar JDK 17
+  uses: actions/setup-java@v4
+  with:
+    java-version: '17'
+    distribution: 'temurin'
+    cache: 'maven' # Mude para 'gradle' se o seu grupo usar Gradle
+
+# 3. Compila o projeto e roda a sua classe principal de IA
+# SE O SEU PROJETO USA MAVEN:
+  - name: Executar projeto com Maven
+  run: mvn compile exec:java -Dexec.mainClass="com.seuprojeto.Main" 
+  
+# SE O SEU PROJETO USA GRADLE (Apague a linha do Maven e use esta se for o caso):
+# - name: Executar projeto com Gradle
+#   run: ./gradlew run
